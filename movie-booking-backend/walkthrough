@@ -1,0 +1,243 @@
+ovie Ticket Booking System - Walkthrough
+Overview
+Successfully created a full-stack Movie Ticket Booking System with all requested features implemented.
+
+✅ Completed Features
+Backend (Spring Boot)
+Database Schema
+All entities created with proper JPA relationships:
+
+Movie: 
+id
+, title, genre, duration
+Showtime: 
+id
+, movie_id, start_time, base_price
+Seat: 
+id
+, showtime_id, seat_label, type (STANDARD/PREMIUM), is_booked
+Booking: 
+id
+, user_email, total_amount, booking_date, qr_code_string
+Dynamic Pricing Logic ✨
+Implemented in 
+PricingService.java
+:
+
++30% for Premium seats (rows A-B)
+-20% for matinee showtimes (before 4:00 PM)
+Automatic price calculation based on seat type and showtime
+REST API Endpoints
+All endpoints implemented with proper error handling:
+
+Movies
+
+GET /api/movies - List all movies
+GET /api/movies/{id} - Get movie details
+GET /api/movies/{id}/showtimes - Get showtimes for a movie
+Seats
+
+GET /api/seats/showtime/{showtimeId} - Get seats with pricing
+Bookings
+
+POST /api/bookings - Create booking (marks seats as booked, generates QR code)
+GET /api/bookings/{id} - Get booking details
+DELETE /api/bookings/{id} - Refund booking (validates 24-hour rule)
+Refund Logic 🔄
+Implemented in 
+BookingService.java
+:
+
+Validates showtime is more than 24 hours away
+Automatically frees up seats upon cancellation
+Returns appropriate error messages
+Sample Data
+DataInitializer.java
+ creates:
+
+3 movies (Avengers: Endgame, Inception, The Dark Knight)
+4 showtimes per movie (morning, afternoon, evening, night)
+80 seats per showtime (8 rows × 10 seats)
+Frontend (React + Vite)
+Visual Seat Grid 🎨
+SeatGrid.jsx
+ features:
+
+Color-coded seats:
+🟢 Green = Available
+🔵 Blue = Selected
+⚫ Gray = Booked
+Premium seat indicator: Gold border
+2D grid layout: Organized by rows (A-H)
+Hover animations: Seats scale on hover
+Real-time pricing: Shows price for each seat
+LocalStorage Persistence 💾
+localStorage.js
+ utilities:
+
+Saves selected seats per showtime
+Restores selections on page refresh
+Clears data after successful booking
+QR Code Generation 📱
+BookingConfirmation.jsx
+:
+
+Uses qrcode.react library
+Displays unique booking ID as QR code
+Includes booking details and instructions
+Print-friendly layout
+Complete Booking Flow
+Movie Selection - 
+MovieList.jsx
+Showtime Selection - 
+ShowtimeSelector.jsx
+Seat Selection - 
+SeatGrid.jsx
+Booking Summary - 
+BookingSummary.jsx
+Confirmation - 
+BookingConfirmation.jsx
+Styling 🎨
+Tailwind CSS with custom color palette
+Gradient background: Purple to indigo
+Smooth animations: Cards, buttons, seats
+Responsive design: Mobile-friendly grid layouts
+Modern UI: Clean, professional appearance
+📁 Project Structure
+Backend
+movie-booking-backend/
+├── src/main/java/com/moviebooking/
+│   ├── MovieBookingApplication.java
+│   ├── entity/
+│   │   ├── Movie.java
+│   │   ├── Showtime.java
+│   │   ├── Seat.java
+│   │   └── Booking.java
+│   ├── repository/
+│   │   ├── MovieRepository.java
+│   │   ├── ShowtimeRepository.java
+│   │   ├── SeatRepository.java
+│   │   └── BookingRepository.java
+│   ├── service/
+│   │   ├── PricingService.java
+│   │   ├── BookingService.java
+│   │   └── MovieService.java
+│   ├── controller/
+│   │   ├── MovieController.java
+│   │   ├── SeatController.java
+│   │   └── BookingController.java
+│   ├── config/
+│   │   ├── CorsConfig.java
+│   │   └── DataInitializer.java
+│   └── dto/
+│       ├── BookingRequest.java
+│       └── SeatPriceInfo.java
+├── src/main/resources/
+│   └── application.properties
+└── pom.xml
+Frontend
+movie-booking-frontend/
+├── src/
+│   ├── components/
+│   │   ├── MovieList.jsx
+│   │   ├── ShowtimeSelector.jsx
+│   │   ├── SeatGrid.jsx
+│   │   ├── BookingSummary.jsx
+│   │   └── BookingConfirmation.jsx
+│   ├── services/
+│   │   └── api.js
+│   ├── utils/
+│   │   └── localStorage.js
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── index.html
+├── package.json
+├── vite.config.js
+├── tailwind.config.js
+└── postcss.config.js
+🚀 Next Steps
+1. Configure MySQL Database
+IMPORTANT
+
+Before running the backend, update your MySQL credentials:
+
+Edit 
+application.properties
+:
+
+spring.datasource.username=YOUR_MYSQL_USERNAME
+spring.datasource.password=YOUR_MYSQL_PASSWORD
+Ensure MySQL server is running and create the database (or let Spring Boot create it):
+
+CREATE DATABASE movie_booking;
+2. Start the Backend
+cd c:\Arafath\RUSL_Edu\Projects\Inqubation\movie-booking-backend
+.\mvnw spring-boot:run
+The backend will:
+
+Start on http://localhost:8080
+Automatically create database tables
+Populate sample data (3 movies, showtimes, seats)
+3. Install Frontend Dependencies
+cd c:\Arafath\RUSL_Edu\Projects\Inqubation\movie-booking-frontend
+npm install
+This will install:
+
+React 18
+Vite
+Tailwind CSS
+Axios
+qrcode.react
+4. Start the Frontend
+npm run dev
+The frontend will start on http://localhost:5173
+
+5. Test the Application
+Browse Movies: View the 3 sample movies
+Select Showtime: Choose from morning, afternoon, evening, or night shows
+Pick Seats:
+Try selecting premium seats (rows A-B) - notice +30% price
+Try a matinee showtime (before 4 PM) - notice -20% discount
+Complete Booking: Enter email and confirm
+View QR Code: See the generated QR code and booking details
+Test Persistence: Refresh the page during seat selection - selections should persist
+🎯 Key Features Demonstrated
+Dynamic Pricing Examples
+Seat Type	Showtime	Base Price	Final Price	Calculation
+Standard	Evening (6 PM)	$10.00	$10.00	No modifiers
+Premium	Evening (6 PM)	$10.00	$13.00	+30% premium
+Standard	Matinee (2 PM)	$10.00	$8.00	-20% matinee
+Premium	Matinee (2 PM)	$10.00	$10.40	+30% then -20%
+Refund Validation
+✅ Allowed: Booking made for showtime 48 hours away
+❌ Denied: Booking made for showtime 12 hours away
+Error message: "Cannot cancel booking less than 24 hours before showtime"
+📊 Technology Highlights
+Backend
+Spring Boot 3.2.1 with Java 17
+Hibernate auto-DDL for database schema
+Lombok for reduced boilerplate
+Transactional booking operations
+CORS configured for React frontend
+Frontend
+React 18 with Hooks (useState, useEffect)
+Vite for fast development
+Tailwind CSS for styling
+Axios for API calls
+LocalStorage for persistence
+qrcode.react for QR generation
+✨ Additional Features
+Error Handling: Comprehensive error messages throughout
+Loading States: Spinners during API calls
+Responsive Design: Works on mobile and desktop
+Animations: Smooth transitions and hover effects
+Print Support: Print booking confirmation
+Session Recovery: Restore selections after refresh
+📝 Notes
+All code follows best practices and is well-commented
+Database tables are created automatically by Hibernate
+Sample data is seeded on first run
+CORS is configured for local development
+QR codes are unique per booking (UUID-based)
+Seat bookings are atomic transactions

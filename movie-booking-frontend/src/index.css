@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --primary: #8b5cf6;
+  --secondary: #6366f1;
+  --accent: #10b981;
+  --bg-deep: #0f172a;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-deep);
+  color: #f8fafc;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Background Mesh */
+.bg-mesh {
+  background-color: #0f172a;
+  background-image:
+    radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 0.2) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 0.2) 0, transparent 50%);
+}
+
+/* Glassmorphism v2 */
+.glass-premium {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-nav {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Hero spotlight text */
+.text-glow {
+  text-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+}
+
+/* Ultimate Cinematic Rounded-Square Card v6 */
+.movie-card-ultimate {
+  @apply relative rounded-[3rem] transition-all duration-700 ease-out overflow-hidden;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+}
+
+.movie-card-ultimate:hover {
+  @apply -translate-y-4;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 45px 80px -25px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(139, 92, 246, 0.15);
+}
+
+.ultimate-badge {
+  @apply px-3 py-1.5 bg-black/60 backdrop-blur-md text-white text-[10px] font-black rounded-2xl border border-white/10 tracking-widest uppercase;
+}
+
+.ultimate-info-layer {
+  @apply absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-black via-black/90 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500;
+}
+
+.movie-poster-vignette {
+  @apply absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-60 group-hover:opacity-40 transition-opacity duration-700;
+}
+
+/* Seat Grid */
+.seat {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.seat:hover:not(.booked) {
+  transform: scale(1.2);
+  filter: brightness(1.2);
+}
+
+.seat.available {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.seat.selected {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+.seat.booked {
+  background: #1e293b;
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* Premium Component Styling */
+.seat.premium {
+  border: 2px solid rgba(250, 204, 21, 0.5); /* Yellow border */
+}
+
+.seat.available.premium {
+  background: rgba(16, 185, 129, 0.2); /* Subtle emerald for available premium seats */
+}
+
+.seat.available.premium:hover {
+  background: rgba(16, 185, 129, 0.4);
+}
+
+/* Animations */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes gradient-x {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 5s ease infinite;
+}
+
+/* Cinematic Transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms, transform 500ms;
+}
+
+/* Layout Utilities */
+.container-custom {
+  @apply max-w-7xl mx-auto px-4 md:px-8;
+}
+
+/* 
+   CINEMA ELITE: ADVANCED PRINT ENGINE 
+   Optimized for A4 Professional PDF 
+*/
+@media print {
+  @page {
+    margin: 0;
+    size: A4 portrait;
+  }
+
+  body {
+    visibility: hidden !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body,
+  #root {
+    background: #fff !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+  }
+
+  .print-ticket {
+    visibility: visible !important;
+    display: block !important;
+    position: relative !important;
+    width: 19cm !important;
+    margin: 2cm auto !important;
+    padding: 0 !important;
+  }
+
+  .print-ticket * {
+    visibility: visible !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+  }
+
+  .ticket-container {
+    border: 2pt solid #000 !important;
+    border-radius: 12pt !important;
+    background: #fff !important;
+    display: flex !important;
+    flex-direction: row !important;
+    min-height: 280pt !important;
+  }
+
+  .ticket-main {
+    flex: 2 !important;
+    padding: 24pt !important;
+    border-right: 2pt dashed #000 !important;
+  }
+
+  .ticket-stub {
+    flex: 1 !important;
+    padding: 24pt !important;
+    text-align: center !important;
+  }
+
+  .ticket-title {
+    font-size: 26pt !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+  }
+
+  .ticket-label {
+    font-size: 8pt !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    color: #666 !important;
+  }
+
+  .ticket-value {
+    font-size: 11pt !important;
+    font-weight: 700 !important;
+  }
+
+  .qr-container {
+    background: #fff !important;
+    border: 1.5pt solid #000 !important;
+    padding: 10pt !important;
+  }
+
+  .seat-tag {
+    display: inline-block !important;
+    padding: 4pt 10pt !important;
+    border: 1pt solid #000 !important;
+    margin-right: 4pt !important;
+    font-weight: 900 !important;
+  }
+
+  .total-price {
+    font-size: 20pt !important;
+    font-weight: 900 !important;
+  }
+
+  button,
+  .instruction-highlights,
+  .print\:hidden,
+  .success-icon {
+    display: none !important;
+  }
+}

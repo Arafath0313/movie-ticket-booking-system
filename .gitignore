@@ -1,0 +1,17 @@
+# Node
+node_modules/
+
+# React build
+dist/
+build/
+
+# Environment
+.env
+
+# Java
+target/
+*.class
+
+# IDE
+.vscode/
+.idea/
